@@ -1,9 +1,13 @@
 import sqlite3
 import json
+import os
 from datetime import datetime
 from typing import Optional
+from dotenv import load_dotenv
 
-DB_PATH = "/data/simu_trade.db"
+load_dotenv()
+
+DB_PATH = os.environ.get("SIMU_DB_PATH", os.path.join(os.path.dirname(__file__), "simu_trade.db"))
 
 
 def get_conn():

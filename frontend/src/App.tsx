@@ -2,9 +2,10 @@ import React, { useState, useEffect } from 'react'
 import Dashboard from './pages/Dashboard'
 import Positions from './pages/Positions'
 import DecisionLog from './pages/DecisionLog'
+import FundPanels from './pages/FundPanels'
 import { getStatus, initSim, resetSim, Status } from './api'
 
-type Tab = 'dashboard' | 'positions' | 'log'
+type Tab = 'dashboard' | 'positions' | 'log' | 'fund'
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('dashboard')
@@ -69,6 +70,7 @@ export default function App() {
     { key: 'dashboard', label: '仪表盘' },
     { key: 'positions', label: '持仓管理' },
     { key: 'log', label: '决策日志' },
+    { key: 'fund', label: '基金面板' },
   ]
 
   return (
@@ -97,6 +99,7 @@ export default function App() {
         {tab === 'dashboard' && <Dashboard status={status!} onRefresh={loadStatus} />}
         {tab === 'positions' && <Positions />}
         {tab === 'log' && <DecisionLog />}
+        {tab === 'fund' && <FundPanels />}
       </main>
     </div>
   )

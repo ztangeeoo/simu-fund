@@ -1,4 +1,12 @@
 services:
+  redis:
+    image: redis:7-alpine
+    container_name: simu-redis
+    restart: unless-stopped
+    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru
+    networks:
+      - simu_net
+
   backend:
     build:
       context: ./backend
@@ -8,8 +16,11 @@ services:
       - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
       - DS_MODEL=deepseek-chat
       - FUND_API_BASE=http://172.19.0.1:8899
+      - REDIS_URL=redis://simu-redis:6379/0
     volumes:
       - simu_data:/data
+    depends_on:
+      - redis
     restart: unless-stopped
     networks:
       - simu_net

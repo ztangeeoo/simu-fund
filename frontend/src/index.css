@@ -160,3 +160,48 @@ body {
   .header-right { width: 100%; justify-content: flex-start; }
   .init-card { width: 100%; margin: 0 16px; }
 }
+
+/* ===== FundPanels (merged from fund-dashboard) ===== */
+.fd-section h2 { font-size: 18px; color: #94a3b8; margin-bottom: 12px; display: flex; align-items: center; gap: 8px }
+.fd-section h3 { font-size: 13px; color: #64748b; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px }
+.fd-section nav { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap }
+.fd-section nav button { padding: 7px 14px; border: 1px solid #334155; border-radius: 6px; background: #1e293b; color: #94a3b8; cursor: pointer; font-size: 13px; transition: all .15s }
+.fd-section nav button:hover { background: #334155; color: #e2e8f0 }
+.fd-section nav button.active { background: #0284c7; border-color: #0284c7; color: #fff; font-weight: 500 }
+.fd-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 10px }
+.fd-card { background: #1e293b; border-radius: 8px; padding: 14px; cursor: pointer; transition: all .15s; border: 1px solid transparent }
+.fd-card:hover { border-color: #0284c7; transform: translateY(-1px) }
+.fd-sector-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 10px }
+.fd-sector-card { border-radius: 10px; padding: 18px; border: 1px solid transparent; cursor: pointer; transition: all .15s }
+.fd-sector-card:hover { border-color: #38bdf8 !important; transform: translateY(-1px) }
+.fd-sector-card.buy { background: linear-gradient(135deg, #052e16 0%, #0a1f14 100%); border-color: #166534 }
+.fd-sector-card.watch { background: #1e293b; border-color: #334155 }
+.fd-sector-card.hot { background: #1e293b; border-color: #451a03 }
+.fd-sector-card.down { background: #1e293b; border-color: #1e293b }
+.fd-fund-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px }
+.fd-fund-card { border-radius: 8px; padding: 14px; border: 1px solid transparent; cursor: pointer; transition: all .15s }
+.fd-fund-card:hover { border-color: #38bdf8 !important; transform: translateY(-1px) }
+.fd-fund-card.buy { background: #052e16; border-color: #22c55e }
+.fd-fund-card.add { background: #0c4a6e; border-color: #38bdf8 }
+.fd-fund-card.watch { background: #1e293b; border-color: #334155 }
+.fd-fund-card.hot { background: #1e293b; border-color: #451a03 }
+.fd-fund-card.down { background: #1e293b; border-color: #1e293b }
+.fd-chart-box { background: #1e293b; border-radius: 10px; padding: 20px }
+.fd-chart-box canvas { width: 100% !important; max-height: 380px }
+.fd-chart-info { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: #94a3b8 }
+.fd-chart-info b { color: #e2e8f0 }
+.fd-report-list { display: flex; flex-direction: column; gap: 8px }
+.fd-report-item { background: #1e293b; border-radius: 8px; padding: 14px; border: 1px solid #334155 }
+.fd-filter-bar { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap }
+.fd-filter-bar button { padding: 4px 10px; border-radius: 20px; border: 1px solid #334155; background: #0f172a; color: #94a3b8; cursor: pointer; font-size: 11px; transition: all .15s }
+.fd-filter-bar button.active { background: #0284c7; border-color: #0284c7; color: #fff }
+.fd-us-section { margin-bottom: 16px }
+.fd-us-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px }
+.fd-us-item { display: flex; align-items: center; gap: 10px; background: #1e293b; border-radius: 8px; padding: 12px }
+.fd-sort-bar { display: flex; gap: 6px; margin-bottom: 10px; font-size: 11px; align-items: center }
+.fd-sort-bar span { color: #64748b }
+.fd-sort-bar button { padding: 3px 8px; border-radius: 4px; border: 1px solid #334155; background: #0f172a; color: #94a3b8; cursor: pointer; font-size: 11px }
+.fd-sort-bar button.active { background: #475569; color: #e2e8f0 }
+.fd-wf-trigger { padding: 5px 12px; border-radius: 6px; border: 1px solid #334155; background: #0284c7; color: #fff; cursor: pointer; font-size: 12px; transition: all .15s }
+.fd-wf-trigger:hover { background: #0369a1 }
+.fd-wf-trigger:disabled { background: #334155; color: #64748b; cursor: not-allowed; border-color: #1e293b }

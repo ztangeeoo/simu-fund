@@ -1,48 +1,38 @@
 """
-Base agent — shared DeepSeek API caller
+Base agent — LangChain ChatOpenAI（兼容 DeepSeek OpenAI-compatible API）
 """
-import json
 import os
-import httpx
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
+from langchain_core.output_parsers import JsonOutputParser
+from langchain_core.prompts import ChatPromptTemplate
+
+load_dotenv()
 
 DS_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
-DS_URL = "https://api.deepseek.com/v1/chat/completions"
+DS_URL = "https://api.deepseek.com/v1"
 DS_MODEL = os.environ.get("DS_MODEL", "deepseek-chat")
 
 
-def call_deepseek(prompt: str, max_retries: int = 2) -> str:
-    if not DS_KEY:
-        return json.dumps({"error": "DEEPSEEK_API_KEY not set"})
+def get_llm(temperature: float = 0.3) -> ChatOpenAI:
+    """返回配置好的 LLM 实例（DeepSeek 兼容 OpenAI API）"""
+    return ChatOpenAI(
+        model=DS_MODEL,
+        api_key=DS_KEY,
+        base_url=DS_URL,
+        temperature=temperature,
+        max_tokens=2000,
+        timeout=120,
+        max_retries=2,
+    )
 
-    for attempt in range(max_retries + 1):
-        try:
-            resp = httpx.post(
-                DS_URL,
-                json={
-                    "model": DS_MODEL,
-                    "messages": [{"role": "user", "content": prompt}],
-                    "temperature": 0.7,
-                    "max_tokens": 2000,
-                },
-                headers={
-                    "Authorization": f"Bearer {DS_KEY}",
-                    "Content-Type": "application/json",
-                },
-                timeout=120,
-            )
-            resp.raise_for_status()
-            data = resp.json()
-            content = data["choices"][0]["message"]["content"]
 
-            # Try to extract JSON if wrapped in markdown
-            if "```json" in content:
-                content = content.split("```json")[1].split("```")[0].strip()
-            elif "```" in content:
-                content = content.split("```")[1].split("```")[0].strip()
+# 共享的 JSON 输出解析器
+json_parser = JsonOutputParser()
 
-            return content
-        except Exception as e:
-            if attempt < max_retries:
-                continue
-            return json.dumps({"error": str(e), "prompt_truncated": prompt[:200]})
-    return json.dumps({"error": "max retries exceeded"})
+def call_deepseek(prompt: str, temperature: float = 0.3) -> str:
+    """直接调用 DeepSeek 并返回文本结果（兼容旧接口）"""
+    llm = get_llm(temperature=temperature)
+    from langchain_core.messages import HumanMessage
+    msg = llm.invoke([HumanMessage(content=prompt)])
+    return msg.content

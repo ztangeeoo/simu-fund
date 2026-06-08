@@ -1,4 +1,15 @@
-fastapi==0.104.1
-uvicorn==0.24.0
-pydantic==2.5.2
-httpx==0.25.2
+fastapi>=0.104.1
+uvicorn>=0.31.1
+pydantic>=2.7.4
+httpx>=0.28.1
+python-dotenv>=1.0.1
+
+# LangChain Core
+langchain-core>=0.3.63
+langchain-openai>=0.3.18
+
+# LangGraph
+langgraph>=0.4.8
+
+# Redis
+redis==5.0.1

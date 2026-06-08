@@ -1,6 +1,32 @@
-node_modules/
-__pycache__/
-*.pyc
+# Environment
+backend/.env
 .env
-.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+*.egg-info/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node / Frontend
+node_modules/
 dist/
+package-lock.json
+
+# Dev/test
+backend/cache.py
+backend/start.bat
+backend/test_venv.py
+backend/verify.py
+backend/graph/
