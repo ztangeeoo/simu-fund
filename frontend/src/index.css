@@ -1,0 +1,162 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0a0a0f;
+  --surface: #14141f;
+  --card: #1a1a2e;
+  --border: #232340;
+  --text: #e0e0e0;
+  --text-muted: #888;
+  --accent: #3b82f6;
+  --green: #22c55e;
+  --red: #ef4444;
+  --yellow: #eab308;
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.app { max-width: 1200px; margin: 0 auto; padding: 16px; }
+.loading { text-align: center; padding: 80px; color: var(--text-muted); font-size: 18px; }
+
+/* Header */
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+}
+.header-left h1 { font-size: 22px; color: var(--accent); display: inline; }
+.header-subtitle { font-size: 13px; color: var(--text-muted); margin-left: 10px; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.pnl-badge { padding: 4px 10px; border-radius: 12px; font-size: 13px; font-weight: 600; }
+.pnl-badge.up { background: rgba(34,197,94,0.15); color: var(--green); }
+.pnl-badge.down { background: rgba(239,68,68,0.15); color: var(--red); }
+.assets-badge { font-size: 16px; font-weight: 700; color: var(--text); }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; margin-bottom: 16px; }
+.tab {
+  padding: 8px 20px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text-muted); cursor: pointer; font-size: 14px;
+  transition: all 0.2s;
+}
+.tab:hover { border-color: var(--accent); color: var(--text); }
+.tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+/* Buttons */
+.btn-primary {
+  padding: 10px 24px; background: var(--accent); color: #fff;
+  border: none; border-radius: 8px; font-size: 15px; font-weight: 600;
+  cursor: pointer; transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.9; }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+.btn-sm { padding: 4px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; font-size: 12px; }
+.btn-sm:hover { border-color: var(--accent); }
+
+/* Init Screen */
+.init-screen { display: flex; align-items: center; justify-content: center; min-height: 80vh; }
+.init-card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+  padding: 40px; width: 440px; text-align: center;
+}
+.init-card h1 { font-size: 28px; color: var(--accent); margin-bottom: 8px; }
+.init-card .subtitle { color: var(--text-muted); margin-bottom: 32px; }
+.form-row { margin-bottom: 20px; text-align: left; }
+.form-row label { display: block; font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+.form-row input {
+  width: 100%; padding: 10px 14px; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; color: var(--text);
+  font-size: 16px; outline: none;
+}
+.form-row input:focus { border-color: var(--accent); }
+
+/* Summary Cards */
+.summary-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 16px; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 16px; margin-bottom: 16px;
+}
+.card-label { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.card-value { font-size: 18px; font-weight: 700; }
+.card-header { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+.chart-card { padding: 0 16px 16px; }
+.chart-card .card-header { padding-top: 16px; }
+.empty-chart { text-align: center; padding: 60px 0; color: var(--text-muted); }
+.empty-state { text-align: center; padding: 40px 0; color: var(--text-muted); }
+
+/* Action Bar */
+.action-bar { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.action-result { color: var(--green); font-size: 14px; }
+
+/* Pool */
+.pool-edit { display: flex; gap: 8px; }
+.pool-edit input { flex: 1; padding: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; color: var(--text); }
+.pool-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.pool-tag { padding: 4px 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; font-size: 12px; color: var(--text-muted); }
+
+/* Table */
+.table { width: 100%; border-collapse: collapse; }
+.table th { text-align: left; font-size: 12px; color: var(--text-muted); padding: 8px 12px; border-bottom: 1px solid var(--border); font-weight: 500; }
+.table td { padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 13px; }
+.table tr:last-child td { border-bottom: none; }
+.table .up { color: var(--green); }
+.table .down { color: var(--red); }
+.fund-name { display: block; font-weight: 500; }
+.fund-code { font-size: 11px; color: var(--text-muted); }
+.time { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+.reason { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: 12px; }
+
+/* Tags & Badges */
+.badge { font-size: 11px; padding: 2px 8px; border-radius: 8px; background: var(--surface); color: var(--text-muted); border: 1px solid var(--border); }
+.tag { padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.tag.buy { background: rgba(34,197,94,0.15); color: var(--green); }
+.tag.sell { background: rgba(239,68,68,0.15); color: var(--red); }
+
+/* Trade Items */
+.trade-list { display: flex; flex-direction: column; gap: 8px; }
+.trade-item { display: flex; align-items: center; gap: 12px; padding: 8px 12px; background: var(--surface); border-radius: 8px; font-size: 13px; }
+.trade-action { font-weight: 600; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+.trade-item.buy .trade-action { background: rgba(34,197,94,0.15); color: var(--green); }
+.trade-item.sell .trade-action { background: rgba(239,68,68,0.15); color: var(--red); }
+.trade-fund { font-weight: 500; }
+.trade-amount { color: var(--text); }
+.trade-reason { color: var(--text-muted); font-size: 12px; }
+
+/* Decision Cards */
+.decision-card { border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.decision-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.decision-id { font-weight: 700; color: var(--accent); }
+.decision-time { color: var(--text-muted); font-size: 13px; }
+.decision-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.trade-tag { padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 500; }
+.trade-tag.buy { background: rgba(34,197,94,0.15); color: var(--green); }
+.trade-tag.sell { background: rgba(239,68,68,0.15); color: var(--red); }
+.trade-tag.hold { background: rgba(234,179,8,0.15); color: var(--yellow); }
+.pm-reasoning { color: var(--text); font-size: 13px; line-height: 1.5; margin-bottom: 8px; }
+
+/* Agent Reports */
+.agent-reports { margin-top: 8px; }
+.agent-reports summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+.report-section { margin: 8px 0; }
+.report-label { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.report-pre {
+  background: #0d0d1a; border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px; font-size: 12px; line-height: 1.5; overflow-x: auto;
+  color: var(--text-muted); max-height: 300px; overflow-y: auto;
+  white-space: pre-wrap; word-break: break-all;
+}
+.report-detail { margin-top: 12px; }
+.report-detail summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+
+/* Error */
+.error-card { border-color: var(--red); }
+.error-card .card-header { color: var(--red); }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .summary-cards { grid-template-columns: repeat(3, 1fr); }
+  .header { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .header-right { width: 100%; justify-content: flex-start; }
+  .init-card { width: 100%; margin: 0 16px; }
+}

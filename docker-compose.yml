@@ -1,0 +1,34 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../Dockerfile.backend
+    container_name: simu-backend
+    environment:
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY:-}
+      - DS_MODEL=deepseek-chat
+      - FUND_API_BASE=http://172.19.0.1:8899
+    volumes:
+      - simu_data:/data
+    restart: unless-stopped
+    networks:
+      - simu_net
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../Dockerfile.frontend
+    container_name: simu-frontend
+    ports:
+      - "8892:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+    networks:
+      - simu_net
+
+volumes:
+  simu_data:
+
+networks:
+  simu_net:
