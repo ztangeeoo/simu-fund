@@ -3,10 +3,9 @@
 支持 Agent 间的对话、冲突消解和动态权重调整
 """
 from dataclasses import dataclass, field
-from typing import Dict, List, Any, Optional, Callable
+from typing import Dict, List, Any, Optional
 from enum import Enum
 from datetime import datetime
-import json
 from abc import ABC, abstractmethod
 
 
@@ -27,13 +26,13 @@ class AgentAnalysis:
     包含分析内容、置信度、推理过程等完整信息
     """
     agent_role: AgentRole
-    content: Dict[str, Any]                    # 原始分析内容（通常是 JSON）
-    confidence: float                          # 0-1，置信度评分
-    reasoning: str                             # 推理过程和逻辑
+    content: Dict[str, Any]                    # 原始分析内容
+    confidence: float                          # 0-1 置信度
+    reasoning: str                             # 推理过程
     key_metrics: Dict[str, Any]               # 关键指标
-    concerns: List[str] = field(default_factory=list)           # 主要顾虑/风险
+    concerns: List[str] = field(default_factory=list)           # 主要顾虑
     suggested_actions: List[str] = field(default_factory=list)  # 建议行动
-    can_explain: bool = True                  # 是否能解释决策
+    can_explain: bool = True                  # 是否能解释
     metadata: Dict[str, Any] = field(default_factory=dict)      # 附加元数据
     created_at: str = field(default_factory=lambda: datetime.now().isoformat())
     
@@ -76,11 +75,11 @@ class AgentDialogue:
 @dataclass
 class AgentConflict:
     """Agent 间的冲突检测"""
-    conflict_type: str               # 冲突类型标识
+    conflict_type: str               # 冲突类型
     agents: List[AgentRole]         # 参与冲突的 Agent
-    severity: str                    # 严重程度: low / medium / high
+    severity: str                    # 严重程度: low/medium/high
     description: str                # 冲突描述
-    evidence: Dict[str, Any]        # 证据/数据
+    evidence: Dict[str, Any]        # 证据
     resolution_strategy: Optional[str] = None  # 解决策略
     resolved: bool = False          # 是否已消解
     
@@ -114,44 +113,22 @@ class EnhancedAgent(ABC):
         self.current_confidence = base_confidence
         self.dialogue_history: List[AgentDialogue] = []
         self.analysis_history: List[AgentAnalysis] = []
-        self.feedback_score = 0.0  # 累积反馈分数
+        self.feedback_score = 0.0
         self.decisions_made = 0
         self.correct_decisions = 0
         self.accuracy_rate = 0.0
     
     @abstractmethod
     def analyze(self, **kwargs) -> AgentAnalysis:
-        """
-        执行分析，返回结构化结果
-        各子类必须实现
-        """
+        """执行分析"""
         raise NotImplementedError
     
     def explain(self, analysis: AgentAnalysis, query: str) -> str:
-        """
-        解释分析决策
-        
-        Args:
-            analysis: 分析结果
-            query: 用户查询或其他 Agent 的问题
-        
-        Returns:
-            解释文本
-        """
-        raise NotImplementedError(f"{self.role.value} 暂未支持解释功能")
+        """解释分析决策"""
+        raise NotImplementedError(f"{self.role.value} 暂未支持解释")
     
     def dialogue_with(self, other_agent: 'EnhancedAgent', query: str, dialogue_round: int = 1) -> AgentDialogue:
-        """
-        与其他 Agent 进行对话
-        
-        Args:
-            other_agent: 对话对象
-            query: 问题
-            dialogue_round: 对话轮次
-        
-        Returns:
-            对话记录
-        """
+        """与其他 Agent 进行对话"""
         response = other_agent.explain(
             analysis=other_agent.analysis_history[-1] if other_agent.analysis_history else None,
             query=query
@@ -167,26 +144,15 @@ class EnhancedAgent(ABC):
         
         self.dialogue_history.append(dialogue)
         other_agent.dialogue_history.append(dialogue)
-        
         return dialogue
     
     def adjust_confidence(self, factor: float):
-        """
-        调整置信度
-        
-        Args:
-            factor: 调整因子（-1.0 到 1.0）
-        """
-        adjustment = factor * 0.1  # 每次调整最多 10%
+        """调整置信度"""
+        adjustment = factor * 0.1
         self.current_confidence = max(0.1, min(0.95, self.current_confidence + adjustment))
     
     def record_feedback(self, feedback_score: float):
-        """
-        记录反馈分数
-        
-        Args:
-            feedback_score: 反馈分数 (-1.0 到 1.0)
-        """
+        """记录反馈"""
         self.feedback_score += feedback_score
         self.adjust_confidence(feedback_score)
     
@@ -196,7 +162,7 @@ class EnhancedAgent(ABC):
         self.analysis_history.append(analysis)
     
     def record_correctness(self, is_correct: bool):
-        """记录决策正确性"""
+        """记录正确性"""
         if is_correct:
             self.correct_decisions += 1
             self.record_feedback(0.8)
@@ -207,7 +173,7 @@ class EnhancedAgent(ABC):
             self.accuracy_rate = self.correct_decisions / self.decisions_made
     
     def get_stats(self) -> Dict[str, Any]:
-        """获取 Agent 统计信息"""
+        """获取统计信息"""
         return {
             "role": self.role.value,
             "current_confidence": round(self.current_confidence, 3),
@@ -216,11 +182,10 @@ class EnhancedAgent(ABC):
             "accuracy_rate": round(self.accuracy_rate, 3),
             "feedback_score": round(self.feedback_score, 3),
             "dialogue_count": len(self.dialogue_history),
-            "analysis_history_count": len(self.analysis_history),
         }
     
     def reset(self):
-        """重置 Agent 状态"""
+        """重置状态"""
         self.current_confidence = self.base_confidence
         self.dialogue_history = []
         self.analysis_history = []
@@ -231,10 +196,7 @@ class EnhancedAgent(ABC):
 
 
 class AgentRegistry:
-    """
-    Agent 注册表
-    管理所有 Agent 的生命周期和通信
-    """
+    """Agent 注册表"""
     
     def __init__(self):
         self.agents: Dict[AgentRole, EnhancedAgent] = {}
@@ -252,12 +214,11 @@ class AgentRegistry:
         return self.agents.copy()
     
     def get_stats(self) -> Dict[str, Any]:
-        """获取所有 Agent 的统计信息"""
+        """获取统计信息"""
         return {
             agent.role.value: agent.get_stats() 
             for agent in self.agents.values()
         }
 
 
-# 全局 Agent 注册表
 agent_registry = AgentRegistry()
